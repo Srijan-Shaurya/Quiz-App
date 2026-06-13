@@ -1,14 +1,11 @@
 package com.quizgame.ui;
 
-/**
- * Console animations: loading spinners, countdowns, and decorative effects.
- */
+
 public final class Animations {
 
     private Animations() {
     }
 
-    /** Displays a loading animation with a custom message. */
     public static void showLoading(String message, int durationMs) {
         char[] frames = {'|', '/', '-', '\\'};
         long start = System.currentTimeMillis();
@@ -26,7 +23,6 @@ public final class Animations {
         }
     }
 
-    /** Displays a 3-2-1-GO countdown before the quiz starts. */
     public static void showCountdown() {
         System.out.println();
         try {
@@ -41,7 +37,6 @@ public final class Animations {
         }
     }
 
-    /** Brief pulse animation when an achievement is unlocked. */
     public static void showAchievementUnlock(String badge, String title) {
         System.out.println();
         for (int i = 0; i < 3; i++) {
@@ -64,7 +59,6 @@ public final class Animations {
         System.out.println();
     }
 
-    /** Typing effect for important messages. */
     public static void typeMessage(String message, int delayMs) {
         for (char c : message.toCharArray()) {
             System.out.print(c);

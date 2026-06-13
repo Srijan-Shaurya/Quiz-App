@@ -1,8 +1,6 @@
 package com.quizgame.model;
 
-/**
- * Holds player identity and cumulative statistics across sessions.
- */
+
 public class Player {
     private String name;
     private int totalGamesPlayed;

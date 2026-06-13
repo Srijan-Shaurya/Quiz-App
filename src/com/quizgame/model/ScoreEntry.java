@@ -6,9 +6,7 @@ import com.quizgame.enums.GameMode;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-/**
- * Represents a single leaderboard entry persisted to file.
- */
+
 public class ScoreEntry implements Comparable<ScoreEntry> {
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
@@ -78,14 +76,12 @@ public class ScoreEntry implements Comparable<ScoreEntry> {
         return timestamp;
     }
 
-    /** Serializes entry for file storage. */
     public String toFileLine() {
         return String.format("%s|%d|%d|%d|%.1f|%s|%s|%s",
                 playerName, score, correctAnswers, totalQuestions, accuracy,
                 difficulty.name(), gameMode.name(), timestamp.format(FORMATTER));
     }
 
-    /** Parses a line from the leaderboard file. */
     public static ScoreEntry fromFileLine(String line) {
         String[] parts = line.split("\\|");
         if (parts.length < 8) {

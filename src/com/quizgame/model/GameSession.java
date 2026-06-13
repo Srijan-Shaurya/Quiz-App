@@ -7,9 +7,7 @@ import com.quizgame.enums.GameMode;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Tracks state and statistics for an active quiz session.
- */
+
 public class GameSession {
     private final Player player;
     private final Difficulty difficulty;
@@ -138,7 +136,6 @@ public class GameSession {
         this.skippedCurrentQuestion = skipped;
     }
 
-    /** Calculates streak bonus points for consecutive correct answers. */
     public int calculateStreakBonus() {
         if (currentStreak >= 5) {
             return 25;

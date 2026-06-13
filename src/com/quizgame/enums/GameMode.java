@@ -1,8 +1,6 @@
 package com.quizgame.enums;
 
-/**
- * Available game modes with distinct rules and descriptions.
- */
+
 public enum GameMode {
     PRACTICE("Practice Mode", "No pressure — learn at your own pace with full explanations."),
     TIMED_CHALLENGE("Timed Challenge", "Race against the clock! Every second counts."),

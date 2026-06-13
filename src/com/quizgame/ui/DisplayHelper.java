@@ -1,8 +1,6 @@
 package com.quizgame.ui;
 
-/**
- * Helper methods for formatting console output: borders, progress bars, and colors via ANSI.
- */
+
 public final class DisplayHelper {
 
     public static final String RESET = "\u001B[0m";
@@ -19,7 +17,6 @@ public final class DisplayHelper {
     private DisplayHelper() {
     }
 
-    /** Prints a horizontal decorative border. */
     public static void printBorder() {
         System.out.println("╔" + "═".repeat(BORDER_WIDTH) + "╗");
     }
@@ -28,7 +25,6 @@ public final class DisplayHelper {
         System.out.println("╚" + "═".repeat(BORDER_WIDTH) + "╝");
     }
 
-    /** Centers text within the border width. */
     public static void printCentered(String text) {
         int padding = (BORDER_WIDTH - text.length()) / 2;
         if (padding < 0) {
@@ -38,7 +34,6 @@ public final class DisplayHelper {
                 + " ".repeat(BORDER_WIDTH - padding - text.length()) + "║");
     }
 
-    /** Prints a line with left-aligned content inside borders. */
     public static void printLine(String text) {
         if (text.length() > BORDER_WIDTH) {
             text = text.substring(0, BORDER_WIDTH);
@@ -46,7 +41,6 @@ public final class DisplayHelper {
         System.out.println("║ " + text + " ".repeat(Math.max(0, BORDER_WIDTH - 1 - text.length())) + "║");
     }
 
-    /** Renders a progress bar with percentage. */
     public static String createProgressBar(int current, int total) {
         int barWidth = 30;
         double percent = total == 0 ? 0 : (current * 100.0) / total;
@@ -59,7 +53,6 @@ public final class DisplayHelper {
         return bar.toString();
     }
 
-    /** Returns an encouraging message based on accuracy percentage. */
     public static String getEncouragementMessage(double accuracy) {
         if (accuracy >= 90) {
             return GREEN + BOLD + "★ Excellent! ★" + RESET;
@@ -72,7 +65,6 @@ public final class DisplayHelper {
         }
     }
 
-    /** Returns a performance rank label based on final score. */
     public static String getPerformanceRank(int score, int maxPossible) {
         double ratio = maxPossible == 0 ? 0 : (double) score / maxPossible;
         if (ratio >= 0.9) {
@@ -87,7 +79,6 @@ public final class DisplayHelper {
         return "D — Beginner";
     }
 
-    /** Clears the console (cross-platform best effort). */
     public static void clearScreen() {
         System.out.print("\033[H\033[2J");
         System.out.flush();

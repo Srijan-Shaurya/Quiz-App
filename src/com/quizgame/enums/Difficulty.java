@@ -1,8 +1,6 @@
 package com.quizgame.enums;
 
-/**
- * Represents quiz difficulty levels with associated point values and time limits.
- */
+
 public enum Difficulty {
     EASY(10, 30),
     MEDIUM(20, 25),

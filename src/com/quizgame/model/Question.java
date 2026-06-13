@@ -8,9 +8,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Represents a multiple-choice quiz question with options, answer, and metadata.
- */
+
 public class Question {
     private final int id;
     private final String text;
@@ -88,9 +86,7 @@ public class Question {
         return Character.toUpperCase(answer) == correctAnswer;
     }
 
-    /**
-     * Returns a copy of options with only two incorrect choices removed (50-50 lifeline).
-     */
+
     public List<String> getFiftyFiftyOptions() {
         List<Integer> incorrectIndices = new ArrayList<>();
         for (int i = 0; i < options.size(); i++) {
@@ -111,9 +107,7 @@ public class Question {
         return reduced;
     }
 
-    /**
-     * Returns the letters (A-D) still visible after applying 50-50.
-     */
+
     public List<Character> getFiftyFiftyLetters() {
         List<Integer> incorrectIndices = new ArrayList<>();
         for (int i = 0; i < options.size(); i++) {

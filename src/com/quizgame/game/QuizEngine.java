@@ -18,9 +18,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.*;
 
-/**
- * Core quiz engine: orchestrates gameplay, timer, scoring, and lifelines.
- */
+
 public class QuizEngine {
     private static final int DAILY_CHALLENGE_COUNT = 10;
 
@@ -39,7 +37,6 @@ public class QuizEngine {
         this.achievementService = achievementService;
     }
 
-    /** Starts a complete quiz session from setup through end report. */
     public void startGame(Player player) {
         Difficulty difficulty = ui.selectDifficulty();
         Category category = ui.selectCategory();
@@ -62,7 +59,6 @@ public class QuizEngine {
         finalizeGame(session);
     }
 
-    /** Prepares the question list based on mode and filters. */
     private List<Question> prepareQuestions(Difficulty difficulty, Category category, GameMode gameMode) {
         if (gameMode == GameMode.DAILY_CHALLENGE) {
             return questionBank.getDailyChallengeQuestions(DAILY_CHALLENGE_COUNT);
@@ -70,7 +66,6 @@ public class QuizEngine {
         return questionBank.getQuestions(difficulty, category);
     }
 
-    /** Main gameplay loop — one question at a time. */
     private void runQuizLoop(GameSession session, LifelineManager lifelines) {
         List<Question> questions = session.getQuestions();
 
@@ -85,7 +80,6 @@ public class QuizEngine {
         }
     }
 
-    /** Handles a single question including lifelines and timer. */
     private void handleSingleQuestion(GameSession session, Question question,
                                       int questionNum, LifelineManager lifelines) {
         int timeLimit = getTimeLimit(session, question);
@@ -193,7 +187,6 @@ public class QuizEngine {
         ui.showAnswerResult(correct, false, question, userAnswer, pointsEarned);
     }
 
-    /** Gets time limit based on game mode and difficulty. */
     private int getTimeLimit(GameSession session, Question question) {
         if (session.getGameMode() == GameMode.PRACTICE) {
             return question.getDifficulty().getTimeLimitSeconds() + 15;
@@ -201,7 +194,6 @@ public class QuizEngine {
         return question.getDifficulty().getTimeLimitSeconds();
     }
 
-    /** Waits for user input with a timeout; returns null if time expires. */
     private String promptWithTimeout(int seconds) {
         ExecutorService executor = Executors.newSingleThreadExecutor();
         Future<String> future = executor.submit(() -> ui.promptAnswer());
@@ -226,7 +218,6 @@ public class QuizEngine {
         }
     }
 
-    /** Finalizes the game: leaderboard, achievements, and end report. */
     private void finalizeGame(GameSession session) {
         totalGamesPlayed++;
         session.getPlayer().incrementGamesPlayed();

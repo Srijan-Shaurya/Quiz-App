@@ -1,8 +1,6 @@
 package com.quizgame.model;
 
-/**
- * Defines unlockable achievements with badge icons and unlock conditions.
- */
+
 public class Achievement {
     private final String id;
     private final String title;

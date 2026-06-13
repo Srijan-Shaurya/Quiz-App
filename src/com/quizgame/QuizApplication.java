@@ -10,9 +10,7 @@ import com.quizgame.ui.ConsoleUI;
 
 import java.util.Scanner;
 
-/**
- * Main application controller — menu-driven flow and session management.
- */
+
 public class QuizApplication {
     private final ConsoleUI ui;
     private final QuizEngine quizEngine;
@@ -31,7 +29,6 @@ public class QuizApplication {
         this.player = new Player();
     }
 
-    /** Starts the application with welcome screen and main menu loop. */
     public void run() {
         try {
             Animations.showLoading("Loading Quiz Game", 1200);

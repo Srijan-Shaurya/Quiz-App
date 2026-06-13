@@ -1,8 +1,6 @@
 package com.quizgame.enums;
 
-/**
- * Quiz question categories for topic-based filtering.
- */
+
 public enum Category {
     JAVA("Java"),
     PROGRAMMING("Programming"),

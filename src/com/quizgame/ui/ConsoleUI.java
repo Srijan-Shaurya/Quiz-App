@@ -11,9 +11,7 @@ import com.quizgame.model.ScoreEntry;
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * Main console UI: menus, welcome screen, question display, and reports.
- */
+
 public class ConsoleUI {
     private final Scanner scanner;
 
@@ -21,7 +19,6 @@ public class ConsoleUI {
         this.scanner = scanner;
     }
 
-    /** Displays ASCII art welcome screen with instructions. */
     public void showWelcome() {
         DisplayHelper.clearScreen();
         System.out.println();
@@ -47,7 +44,6 @@ public class ConsoleUI {
         System.out.println();
     }
 
-    /** Prompts the player to enter their name. */
     public String promptPlayerName() {
         System.out.print("  Enter your name: ");
         String name = scanner.nextLine().trim();
@@ -58,7 +54,6 @@ public class ConsoleUI {
         return name;
     }
 
-    /** Displays the main menu and returns the user's choice. */
     public int showMainMenu() {
         System.out.println();
         DisplayHelper.printBorder();
@@ -73,7 +68,6 @@ public class ConsoleUI {
         return promptIntChoice("  Select an option (1-5): ", 1, 5);
     }
 
-    /** Prompts for difficulty selection. */
     public Difficulty selectDifficulty() {
         System.out.println();
         DisplayHelper.printBorder();
@@ -89,7 +83,6 @@ public class ConsoleUI {
         return levels[choice - 1];
     }
 
-    /** Prompts for category selection. */
     public Category selectCategory() {
         System.out.println();
         DisplayHelper.printBorder();
@@ -107,7 +100,6 @@ public class ConsoleUI {
         return categories[choice - 1];
     }
 
-    /** Prompts for game mode selection. */
     public GameMode selectGameMode() {
         System.out.println();
         DisplayHelper.printBorder();
@@ -122,7 +114,6 @@ public class ConsoleUI {
         return modes[choice - 1];
     }
 
-    /** Displays a question with options and session stats. */
     public void displayQuestion(Question question, GameSession session, int questionNum,
                                 int timeRemaining, List<Character> visibleLetters) {
         System.out.println();
@@ -156,7 +147,6 @@ public class ConsoleUI {
         displaySessionStats(session);
     }
 
-    /** Shows current score and accuracy during gameplay. */
     public void displaySessionStats(GameSession session) {
         System.out.println();
         System.out.printf("  Score: %s%d%s  |  Attempted: %d  |  Correct: %d  |  Accuracy: %.1f%%%n",
@@ -174,7 +164,6 @@ public class ConsoleUI {
         }
     }
 
-    /** Displays lifeline menu options. */
     public void showLifelineOptions(boolean fiftyFifty, boolean skip, boolean hint) {
         System.out.println();
         System.out.println("  LIFELINES (once per game):");
@@ -184,7 +173,6 @@ public class ConsoleUI {
         System.out.println("    (Enter F, S, or H before your answer, or just answer A-D)");
     }
 
-    /** Prompts for answer with validation. Returns uppercase letter or lifeline command. */
     public String promptAnswer() {
         System.out.print("  Your answer (A/B/C/D) or lifeline (F/S/H): ");
         String input = scanner.nextLine().trim().toUpperCase();
@@ -201,7 +189,6 @@ public class ConsoleUI {
                 || input.equals("H");
     }
 
-    /** Shows whether the answer was correct or incorrect. */
     public void showAnswerResult(boolean correct, boolean timedOut, Question question,
                                  char userAnswer, int pointsEarned) {
         System.out.println();
@@ -223,7 +210,6 @@ public class ConsoleUI {
         pause("  Press Enter to continue...");
     }
 
-    /** Displays the end-of-game report. */
     public void showEndGameReport(GameSession session, String rank, List<Achievement> newAchievements) {
         DisplayHelper.clearScreen();
         System.out.println();
@@ -256,7 +242,6 @@ public class ConsoleUI {
         System.out.println();
     }
 
-    /** Displays the top 10 leaderboard entries. */
     public void showLeaderboard(List<ScoreEntry> entries) {
         System.out.println();
         DisplayHelper.printBorder();
@@ -284,7 +269,6 @@ public class ConsoleUI {
         pause("  Press Enter to return to menu...");
     }
 
-    /** Displays all achievements and their unlock status. */
     public void showAchievements(List<Achievement> achievements) {
         System.out.println();
         DisplayHelper.printBorder();
@@ -301,7 +285,6 @@ public class ConsoleUI {
         pause("  Press Enter to return to menu...");
     }
 
-    /** Shows detailed how-to-play instructions. */
     public void showHowToPlay() {
         System.out.println();
         DisplayHelper.printBorder();

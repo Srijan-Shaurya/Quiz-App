@@ -1,8 +1,6 @@
 package com.quizgame.game;
 
-/**
- * Manages lifeline availability and usage during a quiz session.
- */
+
 public class LifelineManager {
     private boolean fiftyFiftyAvailable = true;
     private boolean skipAvailable = true;
